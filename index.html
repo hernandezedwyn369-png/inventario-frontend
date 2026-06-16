@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +16,7 @@ padding:20px;
 }
 
 .container{
-max-width:600px;
+max-width:700px;
 margin:0 auto;
 }
 
@@ -51,6 +52,7 @@ background:white;
 th,td{
 border:1px solid #ddd;
 padding:10px;
+text-align:center;
 }
 
 th{
@@ -59,13 +61,14 @@ color:white;
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<h2>Panel de Inventario (MongoDB Atlas)</h2>
+<h2>📦 Panel de Inventario (MongoDB Atlas)</h2>
 
 <div class="card">
 
@@ -73,17 +76,26 @@ color:white;
 
 <form id="formProducto">
 
-<input type="text" id="nombre"
-placeholder="Nombre del artículo" required>
+<input
+type="text"
+id="nombre"
+placeholder="Nombre del artículo"
+required>
 
-<input type="number" id="precio"
-placeholder="Precio ($)" required>
+<input
+type="number"
+id="precio"
+placeholder="Precio ($)"
+required>
 
-<input type="number" id="existencia"
-placeholder="Cantidad" required>
+<input
+type="number"
+id="existencia"
+placeholder="Cantidad"
+required>
 
 <button type="submit">
-Enviar a la Nube
+Guardar Producto
 </button>
 
 </form>
@@ -97,11 +109,19 @@ Enviar a la Nube
 <table>
 
 <thead>
+
 <tr>
+
 <th>Artículo</th>
+
 <th>Precio</th>
+
 <th>Stock</th>
+
+<th>Acciones</th>
+
 </tr>
+
 </thead>
 
 <tbody id="tabla"></tbody>
@@ -115,4 +135,5 @@ Enviar a la Nube
 <script src="app.js"></script>
 
 </body>
+
 </html>

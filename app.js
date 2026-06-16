@@ -1,75 +1,155 @@
 const API_URL =
 "https://inventario-backend-s2xp.onrender.com/productos";
 
-async function obtenerProductos(){
+let idEditar = null;
 
-try{
+async function obtenerProductos() {
 
-const res = await fetch(API_URL);
+    try {
 
-const datos = await res.json();
+        const res = await fetch(API_URL);
 
-const tabla =
-document.getElementById("tabla");
+        const datos = await res.json();
 
-tabla.innerHTML="";
+        const tabla =
+        document.getElementById("tabla");
 
-datos.forEach(prod=>{
+        tabla.innerHTML = "";
 
-tabla.innerHTML += `
-<tr>
-<td>${prod.nombre}</td>
-<td>$${prod.precio}</td>
-<td>${prod.existencia} pzas</td>
-</tr>
-`;
+        datos.forEach(prod => {
 
-});
+            tabla.innerHTML += `
+            <tr>
 
-}catch(err){
+                <td>${prod.nombre}</td>
 
-console.error(err);
+                <td>$${prod.precio}</td>
+
+                <td>${prod.existencia} pzas</td>
+
+                <td>
+
+                    <button onclick="editarProducto(
+                    '${prod._id}',
+                    '${prod.nombre}',
+                    '${prod.precio}',
+                    '${prod.existencia}'
+                    )">
+                    Editar
+                    </button>
+
+                    <button onclick="eliminarProducto(
+                    '${prod._id}'
+                    )">
+                    Eliminar
+                    </button>
+
+                </td>
+
+            </tr>
+            `;
+
+        });
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
 
 }
+
+function editarProducto(
+    id,
+    nombre,
+    precio,
+    existencia
+) {
+
+    idEditar = id;
+
+    document.getElementById("nombre").value =
+    nombre;
+
+    document.getElementById("precio").value =
+    precio;
+
+    document.getElementById("existencia").value =
+    existencia;
+
+}
+
+async function eliminarProducto(id) {
+
+    const confirmar = confirm(
+        "¿Deseas eliminar este producto?"
+    );
+
+    if (!confirmar) return;
+
+    await fetch(
+        `${API_URL}/${id}`,
+        {
+            method: "DELETE"
+        }
+    );
+
+    obtenerProductos();
 
 }
 
 document.getElementById("formProducto")
-.addEventListener("submit", async(e)=>{
+.addEventListener("submit", async (e) => {
 
-e.preventDefault();
+    e.preventDefault();
 
-const nuevoObj = {
+    const nuevoObj = {
 
-nombre:
-document.getElementById("nombre").value,
+        nombre:
+        document.getElementById("nombre").value,
 
-precio:Number(
-document.getElementById("precio").value),
+        precio: Number(
+        document.getElementById("precio").value),
 
-existencia:Number(
-document.getElementById("existencia").value)
+        existencia: Number(
+        document.getElementById("existencia").value)
 
-};
+    };
 
-await fetch(API_URL,{
+    const url =
+    idEditar
+    ? `${API_URL}/${idEditar}`
+    : API_URL;
 
-method:"POST",
+    const metodo =
+    idEditar
+    ? "PUT"
+    : "POST";
 
-headers:{
-"Content-Type":"application/json"
-},
+    await fetch(url, {
 
-body:JSON.stringify(nuevoObj)
+        method: metodo,
 
-});
+        headers: {
+            "Content-Type": "application/json"
+        },
 
-alert("Producto registrado");
+        body: JSON.stringify(nuevoObj)
 
-document.getElementById("formProducto")
-.reset();
+    });
 
-obtenerProductos();
+    alert(
+        idEditar
+        ? "Producto actualizado"
+        : "Producto registrado"
+    );
+
+    document.getElementById("formProducto")
+    .reset();
+
+    idEditar = null;
+
+    obtenerProductos();
 
 });
 
